@@ -3,6 +3,8 @@ defmodule LogflareWeb.Endpoint do
 
   @session_options [store: :cookie, key: "_logflare_key", signing_salt: "INPMyhPE"]
 
+  def session_options, do: @session_options
+
   socket("/socket", LogflareWeb.UserSocket, websocket: [compress: true])
 
   socket("/logs", LogflareWeb.LogSocket, websocket: [compress: true])
@@ -28,6 +30,8 @@ defmodule LogflareWeb.Endpoint do
     only: ~w(css fonts images js favicon.ico robots.txt worker.js manifest.json),
     only_matching: ~w(manifest)
   )
+
+  plug(LogflareWeb.Plugs.DocsAssets)
 
   # Code reloading can be explicitly enabled under the
   # :code_reloader configuration of your endpoint.
